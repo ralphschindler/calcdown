@@ -147,6 +147,29 @@ it('parses calcdown lines correctly', function (string $string, array $expected)
         ],
     ],
     [
+        '€200 - 10%', // multibyte currency symbol
+        [
+            ['type' => 'number', 'value' => '200', 'units' => 'EUR'],
+            ['type' => 'operator', 'value' => '-'],
+            ['type' => 'number', 'value' => '10', 'units' => '%'],
+        ],
+    ],
+    [
+        '£ 50 in Euros', // multibyte currency symbol followed by whitespace
+        [
+            ['type' => 'number', 'value' => '50', 'units' => 'GBP'],
+            ['type' => 'operator', 'value' => 'convert', 'target_units' => 'EUR'],
+        ],
+    ],
+    [
+        '2 + €', // currency symbol without a number
+        [
+            ['type' => 'number', 'value' => '2', 'units' => null],
+            ['type' => 'operator', 'value' => '+'],
+            ['type' => 'error', 'value' => '€', 'message' => 'Unrecognized token: €'],
+        ],
+    ],
+    [
         '5x', // operator directly after number
         [
             ['type' => 'number', 'value' => '5', 'units' => null],

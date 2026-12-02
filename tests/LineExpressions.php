@@ -32,5 +32,8 @@ it('parses calcdown lines correctly', function (string $line, array $expected): 
     ['50 cm in inches', ['expression' => '50 cm in inches', 'result' => 19.69, 'units' => 'inches']],
     ['5 + 10 cm', ['expression' => '5 + 10 cm', 'result' => 15, 'units' => 'cm']],
     ['10m times 2', ['expression' => '10m times 2', 'result' => 20, 'units' => 'm']],
+    ['€200 - 10%', ['expression' => '€200 - 10%', 'result' => '180', 'units' => 'EUR']],
+    ['£50 in Euros', ['expression' => '£50 in Euros', 'result' => 57.5, 'units' => 'EUR']],
+    ['€ 10 + 5', ['expression' => '€ 10 + 5', 'result' => '15', 'units' => 'EUR']],
     ['100 kg in lbs', ['expression' => '100 kg in lbs', 'result' => 220.46, 'units' => 'lbs']],
 ]);

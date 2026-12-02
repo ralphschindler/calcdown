@@ -378,10 +378,14 @@ class CalcdownParser
                 continue;
             }
 
-            // Check for currency symbols
-            if (isset($currencySymbols[$char])) {
-                $currency = $currencySymbols[$char];
-                $i++;
+            // Check for currency symbols. € and £ are multibyte in UTF-8, so
+            // match the symbol's bytes at the current position, not just $char.
+            foreach ($currencySymbols as $symbol => $currency) {
+                if (substr($string, $i, strlen($symbol)) !== $symbol) {
+                    continue;
+                }
+
+                $i += strlen($symbol);
 
                 // Skip whitespace after currency symbol
                 while ($i < $length && ctype_space($string[$i])) {
@@ -397,8 +401,13 @@ class CalcdownParser
                     }
                     $tokens[] = ['type' => 'number', 'value' => $number, 'units' => $currency];
 
-                    continue;
+                    continue 2;
                 }
+
+                // No number follows, so report the whole symbol as unrecognized
+                $char = $symbol;
+
+                break;
             }
 
             // Check for numbers (including decimals)
