@@ -33,6 +33,13 @@ it('parses calcdown blocks (muli-line) correctly', function (string $block, arra
             ['expression' => 'a % b', 'result' => 1, 'units' => null],
         ],
     ],
+    [
+        "a = 10\n25 % a",
+        [
+            ['expression' => 'a = 10', 'result' => 10, 'units' => null, 'assigned_variables' => ['a' => 10]],
+            ['expression' => '25 % a', 'result' => 5, 'units' => null],
+        ],
+    ],
 ]);
 
 it('returns null for empty block finalLine', function (): void {

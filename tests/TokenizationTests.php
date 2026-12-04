@@ -99,6 +99,14 @@ it('parses calcdown lines correctly', function (string $string, array $expected)
         ],
     ],
     [
+        '10 % 3', // modulo, not a percentage
+        [
+            ['type' => 'number', 'value' => '10', 'units' => null],
+            ['type' => 'operator', 'value' => '%'],
+            ['type' => 'number', 'value' => '3', 'units' => null],
+        ],
+    ],
+    [
         'price = $8 times 3',
         [
             ['type' => 'identifier', 'value' => 'price'],

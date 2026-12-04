@@ -416,8 +416,8 @@ class CalcdownParser
 
                 $units = null;
 
-                // Check for percentage
-                if ($i < $length && $string[$i] === '%') {
+                // Check for percentage ("%" followed by an operand is the modulo operator instead)
+                if ($i < $length && $string[$i] === '%' && ! $this->isModuloOperator($string, $i)) {
                     $units = '%';
                     $i++;
                 } elseif ($i < $length && ctype_alpha($string[$i])) {
@@ -587,6 +587,37 @@ class CalcdownParser
         }
 
         return $tokens;
+    }
+
+    /**
+     * Whether the "%" at $position is the modulo operator ("10 % 3") rather than
+     * a percentage sign ("100 + 20%", "20% of what is 50"): it is when an operand follows it.
+     */
+    private function isModuloOperator(string $string, int $position): bool
+    {
+        $length = strlen($string);
+        $i = $position + 1;
+
+        while ($i < $length && ctype_space($string[$i])) {
+            $i++;
+        }
+
+        if ($i >= $length) {
+            return false;
+        }
+
+        if (ctype_digit($string[$i]) || in_array($string[$i], ['.', '(', '$'], true)) {
+            return true;
+        }
+
+        // An identifier ("a % b") is an operand, a word operator ("20% of what is 50") is not
+        $word = '';
+        while ($i < $length && ctype_alpha($string[$i])) {
+            $word .= $string[$i];
+            $i++;
+        }
+
+        return $word !== '' && ! in_array(strtolower($word), ['in', 'times', 'on', 'of', 'is', 'x'], true);
     }
 
     /**
